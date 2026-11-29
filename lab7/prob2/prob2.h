@@ -2,6 +2,7 @@
 #define base_h
 #include<iostream>
 using namespace std;
+class base
 {
 int h1{};
 public:
