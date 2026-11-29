@@ -2,27 +2,28 @@
 #define base_h
 #include<iostream>
 using namespace std;
+class Base
 {
     int h1{};
     public:
-           base();
-           ~base();
+           Base();
+           ~Base();
 
 };
 
-class derived1:public base
+class Derived1:public Base
 {
     int h2{};
     public:
-       derived1();
-       ~derived1();
+       Derived1();
+       ~Derived1();
 
 };
-class derived2: public derived1  
+class Derived2: public Derived1  
 {
     int h3{};
     public:
-        derived2(); 
-        ~derived2();
+        Derived2(); 
+        ~Derived2();
 };
 #endif  
