@@ -14,7 +14,9 @@ B::B(){
 C::C(){
     cptr=nullptr;
 }
-
+A::A(const char *a){
+    dynamiccopy(cptr,a);
+}
 A::~A(){
     delete[] cptr;
 }
