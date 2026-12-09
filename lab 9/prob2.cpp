@@ -1,94 +1,23 @@
 
-#include "prob2.h"
-#include <iostream>
-using namespace std;
+#include "prob1.h"
 
-A::A(){
-    cptr=nullptr;
+A::A() {
+    ANum = 0;
 }
 
-B::B(){
-    cptr=nullptr;
+A::A(const A& a) {
+    ANum = a.ANum;
 }
 
-C::C(){
-    cptr=nullptr;
+B::B() {
+    BChar = '\0';
 }
 
-A::~A(){
-    delete[] cptr;
-}
-B::B(const char *b){
-    Dynamiccopy(cptr,b);
-}
-B::~B(){
-    delete[] cptr;
-}
-C::C(const char *c,const char *a ,const char*b):A(a),B(b){
-    dynamiccopy(cptr,c);
+B::B(char b) {
+    BChar = b;
 }
 
-C::~C(){
-    delete[] cptr;
-}
-int A::getlength(const char *a){
-    int len{};
-    for(int i{}; a[i]!='\0';i++){
-        len++;
-    }
-    return len;
-}
-
-
-void A::dynamiccopy(char *&dest ,const char *src){
-    int length=getlength(src);
-    dest=new char[length+1];
-    for(int i{};i<length;i++){
-        dest[i]=src[i];
-    }
-    dest[length]='\0';
-    
-}
-
-void A::print()const{
-    for(int i{};cptr[i]!='\0';i++){
-        cout<<cptr[i];
-    }
-}
-
-
-void B::print()const{
-    for(int i{};cptr[i]!='\0';i++){
-        cout<<cptr[i];
-    }
-}
-
-void C::print()const{
-    
-    for(int i{};cptr[i]!='\0';i++){
-        cout<<cptr[i];
-    }
-    cout<<endl;
-    A::print();
-    cout<<endl;
-    B::print();
-}
-
-void B::Dynamiccopy(char *&dest ,const char *src){
-    int length=Getlength(src);
-    dest=new char[length+1];
-    for(int i{};i<length;i++){
-        dest[i]=src[i];
-    }
-    dest[length]='\0';
-    
-}
-
-
-int B::Getlength(const char *a){
-    int len{};
-    for(int i{}; a[i]!='\0';i++){
-        len++;
-    }
-    return len;
+C::C(int a, char b, double d)
+    : A(), B(b) {
+    CDouble = d;
 }

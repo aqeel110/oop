@@ -12,6 +12,7 @@ public:
     DArray(const DArray& obj);
     void push_back(int);
     DArray& operator=(const DArray &obj);
+    //bool operator==(const DArray& obj);
     ~ DArray();
     int getSize()const;
     int getElement(int)const;
